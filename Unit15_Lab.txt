@@ -1,0 +1,53 @@
+"""
+Program Name: Unit_9_Participation
+
+Author: Zachary Ostheimer
+
+Purpose: This program creates a  pop up graph window that  displays sinh(x)
+
+Starter Code: No starter code was used.
+
+Date: 05/03/2026
+
+"""
+
+import matplotlib.pyplot as plt
+import math
+
+x = []
+y = []
+#empty list to hold x and y values
+
+for i in range(-200, 201):
+    x_val = i / 20        
+    # calculate the x value
+    y_val = math.sinh(x_val)  
+    # calculate sinh of x value
+    x.append(x_val)       
+    # add x to the x list
+    y.append(y_val)      
+    # add the result to the y list
+
+plt.figure(figsize=(10, 6))
+
+plt.plot(x, y, color='royalblue', linestyle='--', linewidth=2)
+# plot the data with a dashed blue line
+
+plt.title('Hyperbolic Sine: sinh(x)', fontsize=16)
+plt.xlabel('x', fontsize=13)
+plt.ylabel('sinh(x)', fontsize=13)
+#adds  labels and  title
+
+plt.ylim(-20, 20)
+plt.grid(True, linestyle=':', linewidth=0.8, color='gray')
+#limits grpasph adds dotted grid as background
+
+plt.axhline(0, color='black', linewidth=0.8)
+plt.axvline(0, color='black', linewidth=0.8)
+#draws horizontal line at x=0,y=0
+
+plt.show()  
+#graph in a popup window
+plt.savefig('sinh_plot.png')  
+#saves it after closing
+print("Plot saved.")
